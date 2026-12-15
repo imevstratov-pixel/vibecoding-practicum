@@ -6,7 +6,11 @@
 
 [Открыть гайд для новичков](https://imevstratov-pixel.github.io/vibecoding-practicum/start/) · [Материалы гайда](https://imevstratov-pixel.github.io/vibecoding-practicum/start/#materials)
 
-За семь шагов вы соберёте упражнение и проверите, как оно реагирует на ошибку. Для работы без интернета в «Материалах» выберите «Скачать гайд для новичков».
+Соберите тренажёр «До конца занятия 10 минут». Вы проверите бриф заказчика, примените Better Text к ответам тренажёра, добавите шкалу времени из Bootstrap и опубликуете проект на GitHub Pages.
+
+В «Материалах» можно скачать гайд для новичков, скилл и обе версии тренажёра. Примеры работают без интернета. Для работы в Codex и публикации понадобится подключение к сети.
+
+[Попробовать тренажёр](https://imevstratov-pixel.github.io/vibecoding-practicum/start/example/) · [Сравнить с черновиком](https://imevstratov-pixel.github.io/vibecoding-practicum/start/example/draft.html)
 
 ## Полный практикум
 

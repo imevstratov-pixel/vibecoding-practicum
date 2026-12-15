@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>До конца занятия 10 минут</title>
+<style>
+
+*{box-sizing:border-box}
+body,h1,p,fieldset{margin:0}
+body{background:#fff;color:#161615;display:flex;min-height:100vh;min-height:100svh}
+main{margin:auto;min-width:0}
+h1,p{text-wrap:pretty}
+label{display:flex;align-items:center;gap:12px;cursor:pointer}
+input{accent-color:#141413;margin:0;flex:none}
+.duration{white-space:nowrap;margin-left:auto}
+.controls{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap}
+button{font:inherit;background:#fff;color:#202020;cursor:pointer;min-height:40px}
+#check{background:#131312;color:#fff}
+#feedback{overflow-wrap:anywhere;line-height:1.32}
+#feedback:empty{display:none}
+#feedback b{margin-right:.25em}
+:focus-visible{outline:3px solid #296bd6;outline-offset:3px}
+@media(hover:hover){#check:hover{background:#393938}}
+@media(max-width:450px){body{font-size:17px}main{padding:18px 16px}label{min-height:46px;gap:8px}button{padding-inline:13px}}
+@media(max-width:340px){body{font-size:16px}main{padding:14px 12px}button{padding-inline:10px}label{line-height:1.18}}
+
+body{font:17px/1.35 Arial,sans-serif}
+main{width:min(100%,660px);padding:30px}
+h1{font-size:30px;letter-spacing:-.03em}
+p{margin-top:12px}
+.tasks{margin:18px 0 16px}
+label{min-height:42px}
+input{width:19px;height:19px}
+#total{font-weight:bold;font-size:19px}
+button{border:1px solid #444;border-radius:4px;padding:8px 16px}
+#feedback{margin-top:15px}
+@media(max-height:570px),(max-width:560px){
+ body{font-size:16px}
+ main{padding:16px 21px}
+ h1{font-size:25px}p{margin-top:7px}
+ .tasks{margin:12px 0 10px}
+ #total{font-size:17px}
+ label{min-height:37px}
+}
+main{margin:0 auto}@media(min-height:850px) and (min-width:800px){main{margin-top:calc((100svh - 810px)/2)}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div>
+      <h1>До конца занятия 10 минут</h1>
+      <p>Вы ведёте последнее занятие года. Каждый должен записать, что попробует в январе, и получить отклик в паре.</p>
+    </div>
+  </header>
+  <div class="tasks" role="group" aria-label="Занятия на выбор">
+    <label class="task"><input type="checkbox" value="3" autocomplete="off"><span>Показать пример</span><span class="duration">3 мин</span></label>
+    <label class="task"><input type="checkbox" value="4" autocomplete="off"><span>Записать свой шаг</span><span class="duration">4 мин</span></label>
+    <label class="task"><input type="checkbox" value="4" autocomplete="off"><span>Обсудить в парах</span><span class="duration">4 мин</span></label>
+    <label class="task"><input type="checkbox" value="3" autocomplete="off"><span>Поделиться со всей группой</span><span class="duration">3 мин</span></label>
+  </div>
+  <div aria-live="polite" id="total">Выбрано 0 из 10 мин</div>
+  <div class="controls">
+    <button id="check" type="button">Проверить план</button>
+    <button id="reset" type="button">Сбросить</button>
+  </div>
+  <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+</main>
+<script>
+
+const boxes = [...document.querySelectorAll('input[type=checkbox]')];
+const feedback = document.querySelector('#feedback');
+const total = document.querySelector('#total');
+function minutes(){
+  return boxes.reduce((sum,box) => sum + (box.checked ? Number(box.value) : 0), 0);
+}
+function showPlan(){
+  feedback.replaceChildren();
+  delete feedback.dataset.ok;
+  const n = minutes();
+  total.textContent = `Выбрано ${n} из 10 мин`;
+}
+function explain(title, description, ok = false){
+  const heading = document.createElement('b');
+  heading.textContent = title;
+  feedback.replaceChildren(heading, ' ' + description);
+  feedback.dataset.ok = String(ok);
+}
+document.getElementById('check').addEventListener('click', () => {
+  const n = minutes();
+  const wrote = boxes[1].checked, discussed = boxes[2].checked;
+  if (!n) {
+    explain('План пока пуст.', 'Выберите, чем займутся участники за последние 10 минут.');
+  } else if (n > 10) {
+    explain(n === 11 ? 'Не хватает 1 минуты.' : 'Не хватает 4 минут.', 'Что можно убрать, чтобы каждый успел записать шаг и обсудить его в паре?');
+  } else if (!wrote && !discussed) {
+    explain('Время осталось, а практики нет.', 'Когда каждый успеет записать свой шаг и получить отклик в паре?');
+  } else if (!wrote) {
+    explain('Обсуждение есть, но шаг ещё не записан.', 'Что нужно добавить до разговора в паре?');
+  } else if (!discussed) {
+    explain('Каждый запишет свой шаг.', 'Как сделать так, чтобы каждый получил отклик от партнёра?');
+  } else {
+    explain('План подходит.', 'За 8 минут каждый запишет первый шаг и получит отклик в паре. Ещё 2 минуты останутся в запасе.', true);
+  }
+});
+boxes.forEach(box => box.addEventListener('change', showPlan));
+document.getElementById('reset').addEventListener('click', () => {
+  boxes.forEach(box => { box.checked = false; });
+  showPlan();
+  boxes[0].focus({preventScroll:true});
+});
+showPlan();
+
+</script>
+</body>
+</html>

@@ -712,3 +712,196 @@ header .nav .active:after{bottom:-17px}
  .introStage .tagline{font-size:14px}
 }
 
+
+/* До конца занятия 10 минут */
+.inlineGo{color:inherit;text-underline-offset:.14em;text-decoration-thickness:1px;text-decoration-color:#82827d;font-weight:700}
+.inlineGo svg{width:.83em;height:.83em;display:inline;margin-left:.12em;vertical-align:-.05em}
+.picklist,.barart,.notepaper{width:100%;text-align:left}
+.picklist .over,.notepaper .over,.barart .over{display:block;color:#575753;margin-bottom:20px}
+.picklist .item,.picklist .item>span,.picklist .box{display:flex;align-items:center}
+.picklist .item{justify-content:space-between;font-size:clamp(18px,1.56vw,22px);gap:10px;line-height:1.22;padding:16px 0;border-top:1px solid #d5d5d2}
+.picklist .item>span{gap:12px}
+.picklist b{flex:none;font-variant-numeric:tabular-nums}
+.picklist .focusitem{background:#1b1b1a;color:white;padding:13px 15px;border-radius:11px;border:0;margin:6px -4px}
+.picklist .focusitem+.item{border:0}
+.picklist .box{border:1.5px solid #9c9c97;flex:none;border-radius:5px;width:22px;height:22px;justify-content:center}
+.picklist .box.yes{background:#161615;border-color:#161615;color:#fff}
+.picklist .box svg{width:88%;height:88%;stroke-width:2.4}
+.picklist .smalltip,.tinyline{border-top:1px solid #d5d5d2;padding-top:16px;margin-top:8px;font-size:19px;color:#43433f;line-height:1.32}
+.picklist .smalltip b{font-size:23px}
+.notepaper p,.barart strong{font:600 clamp(23px,2.1vw,30px)/1.2 var(--heading);letter-spacing:-.04em;text-wrap:pretty}
+.tinyline{margin-top:24px;font-size:clamp(18px,1.56vw,22px)}
+.tinyline b{display:block;margin-top:8px}
+.barart strong{font-size:clamp(30px,3vw,46px)}
+.barart .meter{display:flex;width:100%;height:24px;margin:12px 0 30px;background:#dcdcd7;border-radius:6px}
+.barart i{width:40%;height:100%;background:#151514;border-right:2px solid #f4f4f2}
+.barart i+i{background:#666662}.barart i+i+i{background:repeating-linear-gradient(130deg,#b0b0aa 0 3px,#161615 3px 6px)}
+.bartoggles,.demoBar,.demoBar>div{display:flex;gap:8px;align-items:center}
+.bartoggles{margin-bottom:18px}
+.barpick,.demoTab{flex:1;padding:9px 5px;border:1px solid #cececb;border-radius:11px;font-size:18px;min-height:44px;font-weight:700;text-align:center}
+.barpick[aria-pressed=true],.demoTab[aria-pressed=true]{color:white;background:#181817;border-color:#181817}
+.barart .smalltip{font-size:19px;color:#55554e}
+#delivery label{display:block;font-size:17px;font-weight:700;margin-bottom:6px}
+#delivery input{width:100%;font-size:19px;padding:13px;border:1px solid #acaca7;border-radius:12px}
+#linkError{color:#973b21;line-height:1.3;font-size:17px;margin:9px 0}
+#delivery .btn{margin-top:6px}
+#modal.showDemo{width:710px;max-width:96vw;padding:16px 28px 8px;max-height:96dvh}
+#modal.showDemo .between{margin-bottom:8px}
+#modal.showDemo h3{font-size:21px}
+.demoTab{flex:none;padding:6px 12px;font-size:16px;min-height:39px}
+.demoBar{justify-content:space-between;padding:0 0 10px;border-bottom:1px solid #e8e8e6}
+#demoDownload svg{width:18px}
+#exercise{display:block;width:100%;height:528px;border:0;border-radius:12px}
+#modal:not(.showDemo){width:600px}
+#modal details summary{line-height:1.3}
+#modal .detailsBody .rowlink:last-child{border-bottom:0}
+.noTypo{font-variant-numeric:tabular-nums}
+.stage .instructions{min-width:0}
+@media(min-width:801px){
+ .howfar{min-height:44px}
+ .howfar:hover span:first-child,.quiet:hover,.reCopy:hover,.goBack:hover{text-decoration:underline;text-underline-offset:4px}
+ .papertext{max-height:min(62svh,570px);overflow:auto;scrollbar-width:thin}
+ .requestStage .ink .papertext{padding-right:7px}
+ .inset.sheet{max-width:100%}
+ .introStage .reCopy{margin-top:16px}
+}
+@media(min-width:801px) and (max-width:980px){
+ .picklist .item{font-size:17px}
+ .picklist .item>span{gap:8px}
+ .stage .control{gap:4px 16px}
+ .requestStage .ink{padding:18px}
+ .requestStage .papertext{font-size:17px;line-height:1.27}
+}
+@media(max-width:800px){
+ .picklist .over,.notepaper .over,.barart .over{margin-bottom:12px}
+ .picklist .item{padding:10px 0;font-size:18px}
+ .picklist .item.focusitem{padding-inline:10px}
+ .picklist .box{width:19px;height:19px}
+ .picklist .smalltip,.tinyline{padding-top:10px;margin-top:4px;font-size:17px}
+ .tinyline{margin-top:12px}
+ .picklist .smalltip b{font-size:19px}
+ .notepaper p{font-size:22px}
+ .barart .meter{height:16px;margin:10px 0 15px}
+ .bartoggles{margin-bottom:9px}
+ .barart strong{font-size:27px}
+ .barart .smalltip{font-size:17px}
+ .requestStage .papertext{max-height:37svh;overflow:auto;scrollbar-width:thin}
+ .introStage .reCopy{margin-top:6px}
+ .stage h1{hyphens:manual}
+ .stage:not(.introStage) .interaction>.quiet{margin-top:4px}
+}
+@media(max-width:620px){
+ #modal.showDemo{padding:7px 10px 0}
+ #modal.showDemo h3{font-size:16px;margin-right:2px}
+ .demoBar{padding:0 3px 5px}
+ .demoTab{font-size:15px;min-height:39px;padding:5px 10px}
+ .demoBar>div{gap:4px}
+ #exercise{height:684px}
+ #demoDownload .linkbtn{font-size:15px;gap:4px}
+ #modal.showDemo .between{margin-bottom:1px}
+ .demoBar .linkbtn svg{width:16px}
+}
+@media(max-width:540px){
+ .stage .interaction>.quiet{margin:2px auto}
+ .stage .interaction>.control+.quiet{margin-top:0}
+ .howfar{min-height:44px}
+ .howfar .tickline i{width:10px}
+ .picklist .item{font-size:17px;gap:6px;padding:9px 0}
+ .picklist .item>span{gap:8px}
+ .picklist .smalltip b{font-size:18px}
+ .picklist .over,.notepaper .over,.barart .over{margin-bottom:10px}
+ .picklist .item.focusitem{padding-inline:9px;margin:3px -3px}
+ .inset.sheet{padding-inline:16px}
+ .stage .control .quiet,.stage .control .linkbtn{min-height:38px}
+ .control:has(+.quiet){gap:0}
+ .requestStage:not(.ownResult) .ink .papertext{max-height:35svh;overflow:auto;line-height:1.26}
+ .introStage .reCopy{margin-top:1px}
+ .finalPage .finishLinks{margin-top:4px}
+ .finalPage #delivery input{font-size:16px}
+ .finalPage #delivery label{font-size:16px}
+}
+@media(max-width:400px){
+ #exercise{height:748px}
+ .demoTab{font-size:14px;padding:6px 7px}
+ .picklist .item{font-size:16px;padding:7px 0}
+ .inset.sheet{padding-inline:13px}
+}
+@media(max-width:365px){
+ .howfar .tickline i{width:7px}
+ .barpick{font-size:16px;min-height:39px}
+ .picklist .item{font-size:15px}
+ .inset.sheet{padding-inline:11px}
+ .notepaper p{font-size:18px}
+ .tinyline{font-size:16px}
+ .demoBar #demoDownload svg{display:none}
+}
+
+
+.picklist .box{font-size:.77em;font-weight:700;font-variant-numeric:tabular-nums;color:#5a5a55;border:none}
+.picklist .box.yes{color:#fff}
+.barart .meter{position:relative;overflow:visible;margin:0;background:linear-gradient(to right,#dadad6 0 71.42857%,transparent 71.42857%),repeating-linear-gradient(130deg,#d9d9d6 0 2px,#e6e6e3 2px 6px)}
+.barart .meter i:first-child{border-radius:5px 0 0 5px}
+.barart .meter i+i+i{background:#494945}
+.barart .meter:after{content:'';position:absolute;left:71.42857%;width:2px;top:-5px;bottom:-5px;background:#111;box-shadow:0 0 0 2px #f4f4f2}
+.scaleWrap{margin:18px 0 24px}
+.scaleText{position:relative;display:flex;justify-content:space-between;font-size:15px;line-height:1.2;padding-top:9px;color:#565652}
+.scaleText span:nth-child(2){position:absolute;left:71.42857%;transform:translateX(-50%);color:#171717;font-weight:700}
+@media(max-width:800px){
+ .scaleWrap{margin:13px 0 12px}
+ .scaleText{font-size:14px}
+ .requestStage:not(.ownResult) .ink .papertext{max-height:39svh}
+}
+@media(max-width:540px) and (max-height:730px){
+ .stage:not(.introStage) .interaction{margin-top:11px}
+ .stage:not(.introStage) .inset{margin-top:12px}
+ .stage:not(.introStage) .explain p+p{margin-top:6px}
+ .stage .picklist .item{padding-block:6px}
+ .stage .picklist .item.focusitem{padding-block:7px}
+ .stage .control .quiet,.stage .control .linkbtn{min-height:34px}
+ .barart .over{margin-bottom:4px}
+ .barart .meter{height:12px}
+ .barart strong{font-size:24px}
+ .barart .scaleWrap{margin:8px 0}
+ .barpick{padding-block:4px;min-height:39px}
+}
+@media(max-width:365px) and (max-height:650px){
+ .stage:not(.introStage,.appStage,.sendStage,.requestStage) .tagline{display:none}
+ .stage:not(.introStage) h1{font-size:23px;margin:3px 0 7px}
+ .stage .picklist .item{padding:5px 0;line-height:1.16}
+ .stage .picklist .item.focusitem{padding-inline:7px}
+ .picklist .over,.notepaper .over,.barart .over{margin-bottom:6px;font-size:13px}
+ .stage .picklist .item>span{gap:4px}
+ .stage .picklist .item .box{width:16px;height:16px}
+ .picklist .smalltip,.tinyline{padding-top:6px}
+ .inset.sheet{padding-block:9px}
+ .stage:not(.introStage) .interaction,.stage:not(.introStage) .inset{margin-top:8px}
+ .stage .picklist .smalltip b,.stage .tinyline b{font-size:16px}
+ .stage .control .quiet,.stage .control .linkbtn{min-height:32px}
+ .stage .barart .over{display:none}
+ .stage .barart strong{font-size:21px}
+ .control .btn{min-height:44px;padding:9px 14px}
+ .scaleText{font-size:13px}
+ .requestStage:not(.ownResult) .ink .papertext{max-height:35svh;line-height:1.22}
+ .requestStage .ink .papertext{padding-right:7px}
+}
+
+
+.expandJob{display:none}
+.fullText{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35;user-select:text}
+@media(max-width:540px) and (max-height:760px){
+ .requestStage:not(.ownResult) .ink:has(+.expandJob) .papertext{max-height:28svh;overflow:auto}
+ .requestStage .ink:has(+.expandJob){padding-bottom:38px;position:relative}
+ .expandJob{display:block;position:absolute;left:1px;bottom:1px;right:1px;text-decoration:underline;text-underline-offset:3px;font-size:15px;line-height:1.2;background:#181817;color:#fff;padding:7px 15px 11px;text-align:left;border-radius:0 0 15px 15px}
+}
+@media(max-width:365px) and (max-height:650px){
+ .stage.requestStage .ink:has(+.expandJob){padding-bottom:34px}
+ .stage.requestStage .ink+.expandJob{padding-left:12px;padding-bottom:9px}
+ .requestStage:not(.ownResult) .ink:has(+.expandJob) .papertext{max-height:26svh}
+ [data-page="case"] .stage .inset .over{display:none}
+ [data-page="case"] .stage .explain p+p{margin-top:4px}
+ [data-page="trap"] .choiceRow .btn{font-size:15px;padding-inline:5px;min-height:44px}
+}
+
+@media(max-width:365px) and (max-height:650px){
+ [data-page="upload"] .picklist .smalltip{display:none}
+}
