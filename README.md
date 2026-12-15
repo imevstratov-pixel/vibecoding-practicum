@@ -2,6 +2,14 @@
 
 Интерактивный практикум Даниила Евстратова по материалам воркшопа 12 декабря 2026 года.
 
+## Первый тренажёр в Codex
+
+[Открыть гайд для новичков](https://imevstratov-pixel.github.io/vibecoding-practicum/start/) · [Материалы гайда](https://imevstratov-pixel.github.io/vibecoding-practicum/start/#materials)
+
+За семь шагов вы соберёте упражнение и проверите, как оно реагирует на ошибку. Для работы без интернета в «Материалах» выберите «Скачать гайд для новичков».
+
+## Полный практикум
+
 [Открыть практикум](https://imevstratov-pixel.github.io/vibecoding-practicum/) · [Собрать свой проект](https://imevstratov-pixel.github.io/vibecoding-practicum/#project) · [Материалы](https://imevstratov-pixel.github.io/vibecoding-practicum/#materials)
 
 Пройдите две покупки на учебной кассе, разберите логику тренажёра и соберите свой пример. Если у вас уже есть прототип, перейдите к [чек-листу перед сдачей](https://imevstratov-pixel.github.io/vibecoding-practicum/#project-check).
@@ -14,4 +22,4 @@
 
 ## Файлы сайта
 
-Публикация идёт из корня ветки main. Для веб-версии используются index.html, style.css, guide.js и папки assets и downloads. Файл downloads/workshop.html — самостоятельная копия для работы без сети.
+GitHub Pages публикует сайт из корня ветки main. Гайд для новичков лежит в папке `start/`, полный практикум — в корне. Обе версии используют общие папки `assets/` и `downloads/`. Для работы без сети есть файлы `downloads/starter.html` и `downloads/workshop.html`.
