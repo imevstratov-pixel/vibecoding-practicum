@@ -1082,6 +1082,83 @@ header .nav .active:after{bottom:-17px}
  [data-page="finish"] .siteSample .urlRow:first-of-type{padding-top:0}
  [data-page="finish"] .siteSample .urlRow{padding-top:3px}
 }
+/* Словарь */
+.wordTerm,.dictLink{
+ text-decoration-line:underline;text-decoration-style:dotted;text-underline-offset:.18em;
+ text-decoration-thickness:1px;text-decoration-color:#848480;
+ text-decoration-color:color-mix(in srgb,currentColor 53%,transparent);
+ text-decoration-skip-ink:none;cursor:help;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;border-radius:3px;
+}
+.ink .wordTerm,.bubble.out .wordTerm{ text-decoration-color:#b3b3af }
+h1 .wordTerm{ text-decoration-thickness:1px;text-underline-offset:.09em }
+.wordTerm:focus-visible,.dictLink:focus-visible{outline:2px solid #536a83;outline-offset:3px}
+[data-word][data-open]{text-decoration-color:currentColor;background-color:#77777318}
+.ink [data-word][data-open]{background-color:#ffffff20}
+#word-tip,#word-sheet{
+ font:400 17px/1.36 var(--body);text-align:left;text-wrap:pretty;letter-spacing:normal;
+ white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+ color:#161615;background:#fff;margin:0;
+}
+#word-tip{
+ position:fixed;inset:auto;z-index:500;width:min(342px,100vw - 24px);
+ max-height:calc(100dvh - 22px);overflow-y:auto;overscroll-behavior:contain;
+ border-radius:15px;border:1px solid #dcdcd7;padding:18px 20px;
+ box-shadow:0 12px 36px #16161417,0 2px 6px #1616140c;
+ animation:tip-in .13s ease-out;
+}
+#word-tip .wordTitle,#word-sheet .wordTitle{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin:0 0 8px;line-height:1.15
+}
+#word-tip strong,#word-sheet strong{font:600 19px/1.16 var(--heading);letter-spacing:-.035em;color:#151514}
+#word-tip p,#word-sheet p{font-size:inherit;line-height:inherit;margin:0;color:#242422}
+#word-tip .wordExample,#word-sheet .wordExample{
+ margin:12px 0 0;padding-top:12px;border-top:1px solid #e3e3df;color:#565652
+}
+#word-tip .wordExample{font-size:16px}
+#word-sheet{
+ position:fixed;inset:auto 0 0;max-width:min(100%,560px);margin-inline:auto;
+ width:100%;height:auto;min-height:min(32dvh,310px);max-height:min(72dvh,480px);
+ overflow:auto;overscroll-behavior:contain;
+ border-radius:23px 23px 0 0;padding:16px 22px calc(22px + env(safe-area-inset-bottom,0px));
+ box-shadow:0 -8px 36px #14141212;border:0;
+}
+#word-sheet[open]{animation:sheet-in .24s cubic-bezier(.15,.76,.35,1)}
+#word-sheet::backdrop{background:#1212104d;backdrop-filter:blur(2px);animation:shade-in .19s ease-out}
+#word-sheet strong{font-size:22px}
+#word-sheet .wordTitle{margin-right:-6px}
+.dismissWord{display:grid;place-items:center;flex:0 0 44px;height:44px;background:#f2f2ef;border-radius:50%;color:#171717}
+.dismissWord svg{width:21px;height:21px}
+.dictionaryList .wordList{display:flex;flex-wrap:wrap;column-gap:23px;row-gap:2px;align-items:center}
+.dictionaryList .dictLink{padding:9px 0;text-align:left;min-height:44px;font-size:18px}
+.dictLink:after{display:none}
+@keyframes tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@media(max-height:500px){
+ #word-sheet{font-size:16px;max-height:86dvh;min-height:0;padding:8px 20px 14px}
+ #word-sheet .wordTitle{margin-bottom:3px}
+ #word-sheet .wordExample{margin-top:7px;padding-top:7px}
+}
+@media(max-width:365px){
+ #word-sheet{font-size:16px;padding:12px 17px calc(17px + env(safe-area-inset-bottom,0px))}
+ #word-sheet strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){#word-tip,#word-sheet[open],#word-sheet::backdrop{animation:none}}
+#content .wordTerm,#modal .wordTerm{
+ display:inline;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;
+ text-transform:inherit;line-height:inherit;vertical-align:baseline;white-space:inherit
+}
+
+.library:has(.filters [data-action="filter:2"][aria-pressed=true]) .darkstrip{display:none}
+html:has(#word-sheet[open]){overflow:hidden}
+@media(max-width:365px) and (max-height:650px){
+ [data-page="why"] .stage .railRow div>span{display:none}
+ [data-page="why"] .stage .railRow{grid-template-columns:24px 1fr}
+ [data-page="why"] .stage .railRow .metalTag{width:24px;height:24px}
+ [data-page="why"] .stage .railRow .metalTag svg{width:15px;height:15px}
+}
 </style></head>
 <body><a class="skip" href="#content" onclick="event.preventDefault();document.getElementById('content').focus()">К содержанию</a>
 <header></header>
@@ -1294,11 +1371,11 @@ const rowlink=(href,title,desc,kind='')=>{let b=`<span>${kind?'<span class="labe
 
 function feedbackBox(){return feedback?`<div class="darkstrip workshopSurvey"><div><h4>Как прошёл воркшоп?</h4><p>Что вы попробовали и где остановились? Можно ответить, даже если вы только смотрели запись. Анкета займёт около трёх минут.</p></div>${link(feedback,'Оставить отзыв','btn light')}</div>`:card('Как оставить отзыв',p('Вспомните один шаг, который попробовали. Что удалось? Где пришлось искать другой способ? Поделитесь наблюдением в чате воркшопа.'))}
 
-const categories=['Все','После практики','Запись','Приёмы','Запросы',...Object.keys(links)];
+const categories=['Все','После практики','Словарь','Запись','Приёмы','Запросы',...Object.keys(links)];
 function resources(){
  let ok=t=>t.toLocaleLowerCase('ru').replaceAll('ё','е').includes(needle.trim().toLocaleLowerCase('ru').replaceAll('ё','е'));
- let out=moreResources(ok)+lessonPrompts(ok);
- for(let cat of categories.slice(2)){
+ let out=lexicon.list(ok)+moreResources(ok)+lessonPrompts(ok);
+ for(let cat of categories.slice(3)){
  if(filter!=='Все'&&filter!==cat)continue;
  let rows=[];
  if(cat==='Запись')rows=topics.filter(row=>ok(cat+' '+row.join(' '))).map(([t,name])=>a(videoUrl(t),`<span class="loc">${t}</span><span>${name}</span>${ico('play')}`,'jump'));
@@ -1314,7 +1391,7 @@ function resources(){
  }
  return out||`<div class="call"><b>Ничего не нашлось</b>Попробуйте другое название или снимите фильтр.${actions(btn('all','Показать всё','btn light'))}</div>`
 }
-function library(){return `<div class="wrap library"><div class="libback">${backToLesson()}</div>${heads('fold','Библиотека','Материалы воркшопа','Здесь собраны файлы, запись и приёмы с воркшопа. К практике можно вернуться с того же шага.')}<div class="search">${ico('search')}<input type="search" aria-label="Поиск по материалам" id="search" value="${safe(needle)}" placeholder="Например, Agentation, скиллы или опрос"></div><div class="filters">${categories.map((s,i)=>`<button aria-pressed="${s===filter}" data-action="filter:${i}">${s}</button>`).join('')}</div><div class="darkstrip"><div><h4>Запись воркшопа</h4><p>2 ч 39 мин 54 с. Если плеер открыл начало, перемотайте к указанной минуте.</p></div>${link(video,'Смотреть','btn light')}</div><div id="results">${resources()}</div>${feedbackBox()}<div class="backlink">${backToLesson()}</div></div>`}
+function library(){return `<div class="wrap library"><div class="libback">${backToLesson()}</div>${heads('fold','Библиотека','Материалы воркшопа','Здесь собраны файлы, запись и приёмы с воркшопа. Незнакомое слово можно найти через поиск или в разделе «Словарь».')}<div class="search">${ico('search')}<input type="search" aria-label="Поиск по материалам" id="search" value="${safe(needle)}" placeholder="Например, Agentation, скиллы или опрос"></div><div class="filters">${categories.map((s,i)=>`<button aria-pressed="${s===filter}" data-action="filter:${i}">${s}</button>`).join('')}</div><div class="darkstrip"><div><h4>Запись воркшопа</h4><p>2 ч 39 мин 54 с. Если плеер открыл начало, перемотайте к указанной минуте.</p></div>${link(video,'Смотреть','btn light')}</div><div id="results">${resources()}</div>${feedbackBox()}<div class="backlink">${backToLesson()}</div></div>`}
 
 function typograph(root){
  const it=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;
@@ -1341,7 +1418,7 @@ const slugNames=stages.flatMap(([,group])=>Object.values(group));
 const transfer=['who','rule','other','own-prompt','own-run','own-check'];
 const trail=sets.flatMap(s=>s[1]);
 const pathNames=['home',...trail,...transfer,'materials'];
-const aliases={six:'thanks',eight:'handoff',eleven:'result',upload:'repo',commit:'repo',pages:'repo',root:'repo'};
+const aliases={glossary:'materials',six:'thanks',eight:'handoff',eleven:'result',upload:'repo',commit:'repo',pages:'repo',root:'repo'};
 const part=()=>{const name=location.hash.slice(1);return pathNames.includes(name)?name:Object.hasOwn(aliases,name)?aliases[name]:'home'};
 const last=()=>pathNames.includes(st.last)&&st.last!=='materials'?st.last:'home';
 const afterCopy=k=>k==='own-prompt'?'own-run':'give-'+k;
@@ -1508,7 +1585,7 @@ gh auth login --hostname github.com --git-protocol https --web
  publish:['Поручите публикацию Codex','Репозиторий и сайт будут открыты всем. Публикуем только готовый index.html с вымышленным диалогом. Бриф и скилл останутся у вас.',
  `Через gh проверь мой логин и index.html. Если есть секреты или личные данные, остановись. В моём личном аккаунте создай новый публичный репозиторий support-chat. Если имя занято, согласуй другое со мной. Не изменяй существующие проекты.
 Отправь в корень основной ветки только index.html из папки «Поддержка». Включи GitHub Pages из этой папки. При необходимости используй gh api. Дождись публикации и проверь, что открывается наш тренажёр. Верни ссылки на сайт и репозиторий. Не показывай токены.`,
- 'Дождитесь двух ссылок','Отправьте запрос в тот же чат. Если Codex спросит разрешение на публикацию, сверьте логин, название проекта и файл. Обычно сайт появляется в течение десяти минут.','Получены обе ссылки']
+ 'Дождитесь двух ссылок','Отправьте запрос. Перед публикацией сверьте логин, название проекта и файл. Codex может упомянуть команды Git — «коммит» и «пуш». Сайт обычно появляется в течение десяти минут.','Получены обе ссылки']
 };
 const texts=Object.fromEntries(Object.entries(jobs).map(([k,j])=>[k,()=>j[2]]));
 texts['own-prompt']=ownText;
@@ -1557,9 +1634,9 @@ function current(k){
  if(ownQuestions[k])return transferPage(k);
  switch(k){
  case 'home':return home();
- case 'why':return screen('После воркшопа','Почему в этот раз без кассы?',p('На воркшопе мы делали тренажёр для администраторов «Нордмарта». В нём две покупки, карта обучения и отчёт.','Те же приёмы попробуем на новой задаче. В одном диалоге проще проверить каждый ответ и довести проект до публикации.'),control(mainButton('school','Что за задача?'),link(full,'Повторить кейс с кассой','linkbtn')),summaryArt());
- case 'school':return screen('Заказчик','Зачем школе тренажёр?',p('Представьте, что вы методист онлайн-школы «Кадр». Новые сотрудники поддержки советуют ученикам обновить страницу и закрывают чат. А оплаченный курс по-прежнему недоступен.','Руководитель поддержки просит научить новичков выяснять причину и проверять, что ученик открыл урок.'),mainButton('case','Как это отработать?'),chatArt('start'));
- case 'case':return screen('Пример из поддержки','Как пройдёт диалог',p('Перед первой сменой сотрудник откроет ссылку и потренируется отвечать Лене. Сначала выяснит, с какой почтой она вошла, затем поможет открыть урок.','На каждом ходу — две реплики на выбор. После ошибки — разбор и новая попытка.'),control(mainButton('install','Начать сборку'),demoBtn('finished','Попробовать за сотрудника')),accountArt());
+ case 'why':return screen('После воркшопа','Почему в этот раз без кассы?',p('На воркшопе мы делали тренажёр для обучения кассиров и администраторов сети продуктовых магазинов.','Те же приёмы мы попробуем на новой задаче. Создадим диалоговый тренажёр на два хода. Так новичку проще проверить каждый ответ и довести проект до публикации.'),control(mainButton('school','Что за задача?'),link(full,'Повторить кейс с кассой','linkbtn')),summaryArt());
+ case 'school':return screen('Заказчик','Зачем школе тренажёр?',p('Представьте, что вы методист онлайн-школы «Кадр». Ученик пишет в поддержку, что оплатил курс, но не может его открыть. Новые сотрудники советуют обновить страницу и закрывают чат. А курс по-прежнему недоступен.','Руководитель поддержки просит научить новичков выяснять причину и проверять, что ученик открыл урок.'),mainButton('case','Как это отработать?'),chatArt('start'));
+ case 'case':return screen('Пример из поддержки','Как пройдёт диалог',p('Перед сменой сотрудник откроет ссылку и потренируется отвечать клиенту. Сначала выяснит, с какой почтой клиент вошёл в аккаунт, затем поможет открыть урок.','На каждом ходу — две реплики на выбор. После ошибки — разбор и новая попытка.'),control(mainButton('install','Начать сборку'),demoBtn('finished','Попробовать за сотрудника')),accountArt());
  case 'install':return screen('На компьютере','Установите ChatGPT',p(`Codex можно открыть в приложении ChatGPT. На ${ext(appUrl,'сайте OpenAI')} выберите свою систему в разделе App quickstart. Откройте скачанный файл и следуйте подсказкам.`),next('login','Приложение установлено','Показать по шагам'),setupArt());
  case 'login':return screen('В приложении','Войдите в аккаунт',p('Откройте ChatGPT и нажмите Log in. Если вы впервые здесь, выберите Sign up и пройдите регистрацию.','Когда увидите окно чата, вернитесь к гайду.'),next('folder','Я в аккаунте','Не получается войти'),note('Кнопки в приложении','Log in — войти','Sign up — создать аккаунт'));
  case 'folder':return screen('На компьютере','Создайте папку «Поддержка»',p('На рабочем столе создайте пустую папку. Назовите её «Поддержка». Здесь Codex сохранит бриф и обе версии тренажёра.'),next('app','Папка есть','Как создать папку?'),folderIcon());
@@ -1650,21 +1727,238 @@ function helpHere(k){
  }}
 
 
+// Сначала самые длинные названия. Подсказки работают и в автономном HTML.
+const glossaryWords=[
+ ['pages','GitHub Pages','GitHub Pages|Гитхаб Пейджес|Pages','Сервис GitHub, который превращает файлы проекта в сайт.','По ссылке с github.io сотрудник откроет сам тренажёр и сможет ответить Лене.'],
+ ['cli','GitHub CLI','GitHub CLI|gh|CLI','Программа для работы с GitHub с компьютера. Её короткое имя — gh.','После вашего входа Codex сможет через неё создать репозиторий и отправить туда файл.'],
+ ['actions','GitHub Actions','GitHub Actions|Actions','Сервис GitHub, который выполняет задания по заданным правилам.','Когда вы меняете файл, он может заново собрать и опубликовать сайт.'],
+ ['github','GitHub','GitHub|гитхаб(?:а|е|у|ом)?','Сайт, где хранят проекты и историю их изменений.','По ссылке с github.com вы увидите файлы проекта. Готовый тренажёр откроется по ссылке с github.io.'],
+ ['git','Git','git|гит(?:а|е|у|ом)?','Git читается как «гит». Эта программа помогает сохранять версии проекта и сравнивать их.','Git работает на компьютере. GitHub — сайт, куда можно отправить сохранённые версии.'],
+ ['repo','Репозиторий','репозитори(?:й|я|ю|ем|и|ев|ях|ями|ям)|репо','Папка проекта с историей изменений. Можно посмотреть, кто и что поменял, и вернуться к прежней версии.','В нашем примере Codex создаст на GitHub репозиторий support-chat и положит туда index.html.'],
+ ['commit','Коммит','коммит(?:а|у|е|ом|ы|ов|ам|ами|ах)?|commit','Сохранённая версия проекта с коротким описанием изменений.','Например, вы исправили ответ Лены. Codex может сохранить это изменение в Git с подписью «Уточнил ответ ученицы».'],
+ ['push','Пуш','пуш(?:а|у|е|ем|и|ей|ами|ах)?|(?:за|от)?пуш(?:ить|ил|ила|или|ите|им|у|ит|ат|ь)|push','Отправка сохранённых версий проекта с компьютера на GitHub или другой сервер.','После пуша файлы уже на GitHub. Чтобы открыть тренажёр по ссылке, ещё нужна публикация сайта.'],
+ ['branch','Ветка','(?:основн(?:ой|ую|ая)|главн(?:ой|ую|ая)) ветк(?:и|е|у|а)|ветк(?:а|е|и|у|ой|ах|ам)|main','Отдельная линия изменений проекта. Она позволяет попробовать правки, сохранив рабочую версию.','Главную ветку часто называют main. Из неё Codex может опубликовать тренажёр.'],
+ ['root','Корень проекта','корень|корн(?:я|е|ю|ем)','Верхний уровень папки проекта. Здесь лежат файлы, которые видны сразу при её открытии.','В нашем случае index.html должен быть виден сразу, без перехода во вложенную папку.'],
+ ['origin','origin','origin','Короткое имя, которым Git обычно обозначает адрес проекта на другом компьютере или сервере.','У нашего тренажёра это может быть адрес репозитория support-chat на GitHub.'],
+ ['deploy','Деплой','депло(?:й|я|е|ю|ем|ить)|задеплоить|deploy(?:ment)?','Размещение новой версии проекта там, где ею смогут пользоваться. В нашем случае это публикация сайта.','После публикации можно отправить коллеге ссылку на работающий тренажёр.'],
+ ['oauth','Одноразовый код','одноразов(?:ый|ого|ым|ом|ому) код(?:а|ом|е|у)?','Короткий код, который связывает программу на вашем компьютере со входом в браузере.','Введите его только на странице GitHub при входе, который вы сами начали. Никому его не пересылайте.'],
+ ['token','Токен доступа','токен(?:ы|а|ов|е|у|ом|ам|ах|ами)?','Секретный ключ, с которым программа выполняет разрешённые действия от вашего имени.','GitHub выдаёт ключ программе GitHub CLI. Не вставляйте его в чат и не сохраняйте в файлах проекта.'],
+ ['powershell','PowerShell','PowerShell','Программа, в которой можно давать компьютеру текстовые команды. В Windows она обычно уже установлена.','Здесь вы можете увидеть код, чтобы подтвердить вход в GitHub.'],
+ ['terminal','Терминал','терминал(?:а|у|е|ом|ы|ов)?','Окно, в котором программа принимает команды и показывает результат.','Например, при подключении GitHub здесь появляется одноразовый код.'],
+ ['private','Приватное окно','приватн(?:ое|ом|ого|ые|ым) ок(?:но|не|на|ном)|режим(?:е)? инкогнито','Отдельное окно браузера, где нет ваших обычных входов на сайты. Его ещё называют окном инкогнито.','Так удобно проверить, сможет ли коллега открыть тренажёр без вашего аккаунта.'],
+ ['auth','Авторизация','авторизаци(?:я|и|ю|ей)|авторизоваться|Authorize','Вы разрешаете программе работать от вашего имени в пределах указанных прав.','На странице GitHub проверьте, какому приложению и к чему вы даёте доступ.'],
+ ['account','Аккаунт','аккаунт(?:а|е|у|ом|ы|ов|ами|ах)?','Ваша учётная запись в сервисе. К ней привязаны ваши данные и доступы.','Лена вошла с рабочей почтой. В этом аккаунте покупки нет, потому что она купила курс с личной почты.'],
+ ['login','Логин','логин(?:а|е|у|ом|ы|ов)?','Имя, по которому сервис узнаёт ваш аккаунт.','На GitHub логин виден в адресе проекта. В ссылке github.com/lena/support-chat это lena.'],
+ ['local','Локальная версия','локальн(?:ая|ые|ой|ым|ом|ого|ый|ое|ую|ых|ыми|ым|о)(?: верси(?:я|ю|и|ей))?','Когда говорят «локально», имеют в виду работу на вашем компьютере.','Пока файл открывается только из вашей папки, коллега не сможет открыть его по тому же пути.'],
+ ['url','URL','URL','Адрес страницы или файла в интернете.','Чтобы дать ссылку, скопируйте весь адрес из строки браузера.'],
+ ['vibe','Вайбкодинг','вайб[-‑]?кодинг(?:а|у|е|ом)?','Способ создавать программы с помощью ИИ. Вы описываете, что должно получиться, проверяете результат и уточняете задачу.','В этом гайде код тренажёра пишет Codex. Вы решаете, какой ответ считать удачным.'],
+ ['codex','Codex','Codex|Кодекс(?:а|у|ом|е)?','Помощник OpenAI, который может писать и проверять код, создавать и менять файлы в выбранной папке.','Например, вы присылаете ему сценарий, а он собирает из него тренажёр.'],
+ ['gpt','ChatGPT','ChatGPT','Приложение OpenAI, в котором можно общаться с ИИ и работать над проектами.','Для этого упражнения откройте в приложении Codex и выберите папку проекта.'],
+ ['ai','ИИ','ИИ|AI','Искусственный интеллект. В гайде так называют программы, которые по вашему запросу могут написать текст или код.','Результат стоит проверить. Например, убедиться, что тренажёр засчитывает только решённую проблему.'],
+ ['agent','ИИ-агент','(?:ИИ[-‑ ]|AI[-‑ ])?агент(?:а|ом|ы|у|е|ов|ам|ами)?','Помощник, который может выполнить несколько действий ради поставленной цели.','По одному запросу Codex может создать файл, запустить его и проверить кнопки.'],
+ ['brief','Бриф','бриф(?:а|ом|е|ы|ов|у|ам|ами|ах)?','Короткое описание задачи. В нём указано, для кого вы делаете тренажёр, что человек должен освоить и как это проверить.','У нас сотрудник поддержки узнаёт причину проблемы и помогает ученице открыть урок.'],
+ ['prompt','Промпт','промп?т(?:а|е|ы|ов|у|ам|ом|ами|ах)?|prompt','Задание, которое вы пишете или диктуете ИИ.','В этом гайде такие задания называются запросами. Их можно скопировать в Codex.'],
+ ['better','Better Text','Better Text|better-text','Готовая инструкция для редактирования текста. Помогает сделать фразы короче и понятнее.','Здесь мы с её помощью улучшим реплики и объяснения ошибок.'],
+ ['skill','Скилл','скилл?(?:а|у|ом|ы|ов|е|ам|ами|ах)?|skills?(?!\\.md)','Набор инструкций, который можно подключить к Codex и использовать для повторяющихся задач.','Например, подключите Better Text один раз, а затем просите применить его к новым диалогам.'],
+ ['archive','ZIP-архив','ZIP[-‑ ]архив(?:а|ом|е|у)?|ZIP|архив(?:а|е|ы|у|ом|ов)?','Файл, в который упаковано несколько файлов или папок. Чтобы работать с ними, архив распаковывают.','В better-text.zip лежат инструкция для Codex и примеры редактуры.'],
+ ['guidefile','brief.md','brief\\.md','Текстовый файл с заданием для Codex. Окончание .md означает, что текст записан в формате Markdown.','Файл лежит в папке «Поддержка». Проверить его можно прямо в ответе Codex.'],
+ ['skillfile','SKILL.md','SKILL\\.md','Главный файл скилла. В нём написано, когда и как Codex должен применять инструкцию.','Для Better Text это правила редактирования. Рядом с файлом лежит папка с примерами.'],
+ ['draft','draft.html','draft\\.html','Черновая версия тренажёра, которую можно открыть в браузере.','В ней удобно проверить логику диалога до того, как вы попросите Codex доработать оформление.'],
+ ['index','index.html','index\\.html','Главный файл сайта. Когда вы заходите на сайт, браузер обычно получает эту страницу первой.','В этом упражнении весь тренажёр помещается в один файл index.html. Его и опубликует Codex.'],
+ ['html','HTML','HTML','Язык разметки веб-страниц. Он описывает, где на странице заголовок, текст, кнопка или картинка.','Файл с окончанием .html можно открыть в браузере.'],
+ ['css','CSS','CSS','Правила оформления веб-страницы. Они задают шрифт, цвета, размеры и расстояния между элементами.','В нашем упражнении эти правила можно хранить в том же файле, что и сам тренажёр.'],
+ ['js','JavaScript','JavaScript|JS','Язык программирования, который позволяет странице реагировать на действия пользователя.','Например, показывать ответ Лены после выбора реплики.'],
+ ['prototype','Прототип','прототип(?:а|ом|е|у|ы|ов|ах|ами)?','Пробная версия продукта. Её можно показать коллеге, проверить идею и решить, что доработать.','В нашем прототипе сотрудник дважды выбирает, что ответить клиенту.'],
+ ['wireframe','Вайрфрейм','ва[йи]рфрейм(?:а|у|ом|е|ы|ов)?|wireframe','Схематичный макет экрана. На нём видно, где находятся текст и кнопки.','В таком макете можно проверить порядок действий до работы над цветами и шрифтами.'],
+ ['lib','Библиотека компонентов','библиотек(?:а|и|е|у|ой) компонент(?:ов|а)?','Коллекция готовых элементов интерфейса. Их можно взять для своего проекта.','Например, в Bootstrap можно найти готовый индикатор для двух шагов диалога.'],
+ ['component','Компонент','компонент(?:а|у|ом|е|ы|ов|ам|ах|ами)?','Готовая часть интерфейса, которую можно встроить в свой проект.','У тренажёра таким элементом будет полоска, которая показывает текущий шаг.'],
+ ['bootstrap','Bootstrap','Bootstrap','Библиотека готовых элементов для сайтов. В ней есть кнопки, меню и индикаторы.','Вы даёте Codex ссылку на нужный элемент и объясняете, как он должен работать.'],
+ ['progress','Индикатор Progress','progress-bar|Progress|индикатор(?:а|е|ом|у|ы|ов)?(?: этапов)?','Полоска, которая показывает, как далеко человек продвинулся.','В нашем чате первый шаг заполняет половину полоски, второй — всю. Это номер шага, а не оценка.'],
+ ['framework','Фреймворк','фреймворк(?:а|у|ом|е|и|ов|ах)?','Готовая структура, которая помогает решить задачу по определённым правилам.','В методике это может быть порядок проектирования урока, в разработке — основа приложения.'],
+ ['stack','Стек','стек(?:а|у|ом|е|и|ов)?','Набор инструментов или подходов, которые используют вместе.','Например, HTML задаёт устройство страницы, CSS отвечает за вид, JavaScript — за действия.'],
+ ['smoke','Смоук-тест','смоук[-‑ ]?тест(?:а|ы|у|е|ов|ом|ам)?|smoke[- ]?test','Быстрая проверка, что самые важные функции работают.','Откройте тренажёр, ответьте Лене и попробуйте начать заново.'],
+ ['autotest','Автотест','автотест(?:а|ы|ов|е|у|ом|ами|ах)?','Проверка, которую программа выполняет сама. Она повторяет действия и сравнивает результат с ожидаемым.','Например, Codex может проверить, что после ошибки сотрудник сможет ответить ещё раз.'],
+ ['agentation','Agentation','Agentation','Инструмент, с помощью которого можно оставить замечание прямо на элементе страницы.','Например, показать Codex, какая именно кнопка перекрывает текст на телефоне.'],
+ ['server','Сервер','сервер(?:а|е|ы|ов|у|ом|ах)?','Компьютер или программа, которая принимает запросы и отправляет данные в ответ.','В нашем упражнении диалог работает прямо в браузере. Для его логики отдельный сервер не нужен.'],
+ ['api','API','API','Способ, с помощью которого одна программа может попросить другую выполнить действие.','Например, через API GitHub программа может создать репозиторий.'],
+ ['db','База данных','баз(?:а|е|у|ой|ы) данных','Место, где программа хранит записи и может быстро находить нужную.','Например, результаты тренировок разных сотрудников. В этом примере их не собираем.'],
+ ['oauthprogram','OAuth','OAuth','Способ дать программе доступ к сервису, не передавая ей свой пароль.','Вы подтверждаете вход на сайте GitHub и видите, какие права получит программа.'],
+ ['build','Сборка сайта','сборк(?:а|е|и|у|ой)(?: сайт(?:а|у))?','Подготовка работающей версии из файлов проекта.','Например, Codex может собрать из сценария и оформления один файл с тренажёром.']
+];
+glossaryWords.push(
+ ['dialog','Диалоговый тренажёр','диалогов(?:ый|ого|ому|ом|ым) тренаж[ёе]р(?:а|у|е|ом)?','Учебная переписка, в которой вы выбираете ответ и видите, как на него реагирует собеседник.','Здесь новичок из поддержки помогает Лене открыть урок. Если не вышло, можно попробовать другой ответ.'],
+ ['workshop','Воркшоп','воркшоп(?:а|е|у|ом|ы|ов)?','Практическое занятие, на котором ведущий показывает, как решить задачу.','На нашем воркшопе мы собирали тренажёр для магазина. В этом гайде вы сможете повторить приёмы на примере поддержки.'],
+ ['browser','Браузер','браузер(?:е|а|у|ом|ы|ов|ах)?','Программа для просмотра сайтов. Например, Chrome, Safari или Firefox.','В браузере можно открыть и файл на вашем компьютере, и тренажёр по ссылке.'],
+ ['request','Запрос к ИИ','запрос(?:а|е|у|ом|ы|ов|ах|ами)?','Задание, которое вы даёте ИИ. Его ещё называют промптом.','В гайде есть готовые запросы. Нажмите «Скопировать запрос» и вставьте текст в чат Codex.'],
+ ['license','Лицензия','лицензи(?:я|ю|ей|и|онное соглашение)','Условия, на которых автор разрешает использовать свой код, шрифт или изображение.','У готового компонента могут быть требования к тому, что сохранить в файле при публикации.'],
+ ['publish','Публикация','публикаци(?:я|и|ей|ю)','Размещение тренажёра на сайте, чтобы его можно было открыть по ссылке.','В этом гайде публикацией займётся Codex. Вы проверите ссылку в приватном окне.'],
+ ['unzip','Распаковать архив','распаковать|распакуй(?:те)?|распакова[нл](?:а|ы|о|и)?','Достать файлы из архива, чтобы ими можно было пользоваться как обычной папкой.','Здесь достаточно положить архив в папку «Поддержка». Распаковать его можно поручить Codex.']
+);
+const lexicon=(()=>{
+ const words=new Map(glossaryWords.map(r=>[r[0],r]));
+ const rule='(?:https?://|www\\.)[^\\s<>]+|(?:github\\.com|github\\.io)/[^\\s<>]+|(?:gh auth login|git remote -v)\\b[^\\n]*|\\bgh api\\b|(?:[.\\w-]+/)+[.\\w-]+|better-text\\.zip|\\.progress(?:-bar)?';
+ const candidates=new RegExp(rule+'|'+glossaryWords.map(r=>'('+r[2]+')').join('|'),'giu');
+ const edge=/[\p{L}\p{N}_\-/.]/u;
+ const touch=window.matchMedia('(max-width: 700px), (pointer: coarse)');
+ const tip=document.createElement('div'),sheet=document.createElement('dialog');
+ tip.id='word-tip';tip.setAttribute('role','tooltip');tip.hidden=true;tip.className='definitionBox';
+ sheet.id='word-sheet';sheet.setAttribute('aria-labelledby','word-heading');sheet.setAttribute('aria-describedby','word-description');
+ document.body.append(tip,sheet);
+ let active,leaving,guardFocus=false;
+ const showWord=(id,simple=false)=>{
+  const [,word,,meaning,example]=words.get(id);
+  return `<div class="wordTitle"><strong${simple?' id="word-heading"':''}>${safe(word)}</strong>${simple?`<button type="button" class="dismissWord" aria-label="Закрыть определение" autofocus>${ico('close')}</button>`:''}</div><div${simple?' id="word-description"':''}><p>${safe(meaning)}</p><p class="wordExample">${safe(example)}</p></div>`
+ };
+ function list(ok){
+  if(filter!=='Словарь'&&!(filter==='Все'&&needle.trim()))return '';
+  const xs=glossaryWords.filter(([id,w,rx,d,e])=>ok(w+' '+d+' '+e+' '+(id==='git'?'гит':id==='github'?'гитхаб гит':id==='push'?'запушить push':id==='commit'?'commit':id==='repo'?'репо репозитория репозитории репозиторием':id==='cli'?'gh':'').trim())||ok(w));
+  if(!xs.length)return '';
+  xs.sort((a,b)=>a[1].localeCompare(b[1],'ru'));
+  return `<section class="resource dictionaryList" data-no-words><h3>Словарь</h3><div class="wordList">${xs.map(([id,w])=>`<button type="button" data-word="${id}" class="dictLink">${safe(w)}</button>`).join('')}</div></section>`
+ }
+ function annotate(root){
+  if(!root||root.closest('.definitionBox,#word-sheet'))return;
+  const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const items=[];
+  for(let n; n=walk.nextNode();){
+   const el=n.parentElement;
+   if(!n.nodeValue.trim()||el.closest('a,button,input,label,textarea,select,script,style,svg,.wordTerm,[data-no-words],summary,.tag,.over,.tagline,.urlRow,.tty,.noWords,.sampleHead,.prompt .between,.howfar,.quietFoot,.pathName,.folderArt,.brand,.filters,.nav,.meta,.oneline,.ownResult .papertext,.finalPage .papertext'))continue;
+   if(!el.closest('.stage,.library,#modal'))continue;
+   items.push(n)
+  }
+  // Prefer prose over headings and examples. Every prompt remains one unaltered text when copied.
+  const scopes=new WeakMap();
+  function priority(el){return el.closest('h1,h2,h3,h4')?3:el.closest('figure:not(.textpanel)')?2:el.closest('.ink,pre,.rescue')?1:0}
+  items.sort((a,b)=>priority(a.parentElement)-priority(b.parentElement));
+  for(const node of items){
+   const el=node.parentElement,scope=el.closest('.detailsBody,.explain,.papertext,.fullText,.rescue,pre,.stage,#modal,.resource')||root;
+   let touched=scopes.get(scope);if(!touched){touched=new Set();scopes.set(scope,touched)}
+   const str=node.nodeValue,fragment=document.createDocumentFragment();
+   let pos=0;
+   for(const hit of str.replace(/[\u00a0\u202f]/g,' ').matchAll(candidates)){
+    const index=hit.findIndex((v,i)=>i&&v!==undefined)-1;
+    if(index<0)continue;
+    const id=glossaryWords[index][0],start=hit.index,last=start+hit[0].length;
+    if(touched.has(id))continue;
+    if(start>0&&edge.test(str[start-1])||last<str.length&&edge.test(str[last])&&!(str[last]==='.'&&!/[\p{L}\p{N}]/u.test(str[last+1]||'')))continue;
+    if(id==='request'&&el.closest('.ink,pre,.rescue'))continue;
+    if(id==='account'&&el.closest('.bubble,.accountRow,.contextTip'))continue;
+    if(el.closest('h1,h2,h3,h4')&&el.closest('.stage')?.querySelector('[data-word="'+id+'"]'))continue;
+    if(el.closest('.inset:not(.textpanel)')&&el.closest('.stage')?.querySelector('.explain [data-word="'+id+'"]'))continue;
+    const t=document.createElement('span');
+    t.className='wordTerm';t.setAttribute('role','button');t.tabIndex=0;
+    t.dataset.word=id;t.textContent=str.slice(start,last);t.setAttribute('aria-label',hit[0]+'. Открыть пояснение');
+    if(touch.matches)t.setAttribute('aria-haspopup','dialog');
+    fragment.append(document.createTextNode(str.slice(pos,start)),t);pos=last;touched.add(id);
+   }
+   if(pos){fragment.append(document.createTextNode(str.slice(pos)));node.replaceWith(fragment)}
+  }
+ }
+ function close(){
+  clearTimeout(leaving);
+  if(!active)return;
+  const previous=active;active=null;
+  previous.removeAttribute('aria-describedby');previous.removeAttribute('data-open');
+  tip.hidden=true;
+  if(sheet.open){guardFocus=true;sheet.close();guardFocus=false}
+  if(tip.parentNode!==document.body)document.body.append(tip)
+ }
+ function later(){clearTimeout(leaving);leaving=setTimeout(()=>{if(!sheet.open&&!tip.matches(':hover')&&!active?.matches(':hover'))close()},140)}
+ function desktop(el,point){
+  if(el===active&&!tip.hidden){clearTimeout(leaving);return}
+  close();active=el;el.dataset.open='true';
+  const owner=el.closest('dialog[open]')||document.body;
+  owner.appendChild(tip);tip.innerHTML=showWord(el.dataset.word);typograph(tip);
+  tip.style.left='0px';tip.style.top='0px';tip.hidden=false;
+  const boxes=[...el.getClientRects()];
+  const box=point&&boxes.find(r=>point.clientY>=r.top&&point.clientY<=r.bottom)||boxes[0]||el.getBoundingClientRect();
+  const tw=tip.offsetWidth,th=tip.offsetHeight,height=window.innerHeight,width=document.documentElement.clientWidth;
+  const left=Math.round(Math.max(12,Math.min(box.left+box.width/2-tw/2,width-tw-12)));
+  const top=box.top>=th+22?box.top-th-10:box.bottom+10;
+  tip.style.left=left+'px';tip.style.top=Math.round(Math.min(height-th-10,Math.max(10,top)))+'px';
+  el.setAttribute('aria-describedby',tip.id)
+ }
+ function openSheet(el){
+  close();active=el;el.dataset.open='true';sheet.innerHTML=showWord(el.dataset.word,true);
+  typograph(sheet);sheet.showModal();sheet.scrollTop=0
+ }
+ const which=target=>target?.closest?.('[data-word]');
+ document.addEventListener('pointerover',e=>{
+  if(touch.matches||e.pointerType==='touch'||sheet.open)return;
+  if(tip.contains(e.target)){clearTimeout(leaving);return}
+  const el=which(e.target);if(el)desktop(el,e)
+ });
+ document.addEventListener('pointerout',e=>{
+  if(active&&!sheet.open&&(which(e.target)===active||tip.contains(e.target))){
+   if(e.relatedTarget&&e.relatedTarget instanceof Node&&(tip.contains(e.relatedTarget)||active.contains(e.relatedTarget)))return;
+   later()
+  }
+ });
+ document.addEventListener('focusin',e=>{
+  const el=which(e.target);if(!el||guardFocus||touch.matches||sheet.open)return;
+  if(el.matches(':focus-visible'))desktop(el)
+ });
+ document.addEventListener('focusout',e=>{if(active&&!sheet.open&&e.target===active)close()});
+ document.addEventListener('pointerdown',e=>{
+  if(!active||sheet.open)return;
+  if(!tip.contains(e.target)&&which(e.target)!==active)close()
+ },true);
+ document.addEventListener('click',e=>{
+  if(sheet.open){
+   const b=sheet.getBoundingClientRect();
+   if(e.target.closest('.dismissWord')||e.target===sheet&&(e.clientY<b.top||e.clientY>b.bottom||e.clientX<b.left||e.clientX>b.right))close();
+   return
+  }
+  const el=which(e.target);
+  if(!el)return;
+  if(!window.getSelection()?.isCollapsed&&window.getSelection()?.containsNode(el,true))return;
+  if(touch.matches||e.pointerType==='touch')openSheet(el);else desktop(el,e)
+ });
+ document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&active){e.preventDefault();e.stopPropagation();close();return}
+  if(e.key==='Tab'&&active&&!sheet.open)close();
+  const el=which(e.target);
+  if(!el||el.tagName==='BUTTON'||!['Enter',' '].includes(e.key))return;
+  e.preventDefault();if(!e.repeat){if(touch.matches)openSheet(el);else desktop(el)}
+ },true);
+ sheet.addEventListener('cancel',e=>{e.preventDefault();close()});
+ sheet.addEventListener('close',()=>{if(!sheet.open&&active&&tip.hidden)close()});
+ document.addEventListener('scroll',e=>{if(active&&!sheet.open&&!tip.contains(e.target))close()},true);
+ document.addEventListener('toggle',e=>{if(active&&e.target.tagName==='DETAILS'&&!e.target.open&&e.target.contains(active))close()},true);
+ document.addEventListener('close',e=>{if(e.target.id==='modal'&&active&&!active.isConnected)close()},true);
+ window.addEventListener('blur',()=>{if(!sheet.open)close()});
+ window.addEventListener('resize',()=>{if(!sheet.open)close()});
+ window.addEventListener('pagehide',close);
+ return {annotate,close,list}
+})();
+
 function downloadFile(id){const [name,type]=files[id];saveBlob(unpack(id),name,type)}
 function promptBox2(k,text){texts[k]=()=>text;return `<div class="rescue"><p>${safe(text)}</p>${shortCopy(k,'Скопировать')}</div>`}
 
 function openInfo(t,b){
- $('#modal').classList.remove('showDemo');modal(t,b);$('#modal h3').id='modalHeading';$('#modal').scrollTop=0;typograph($('#modal'))
+ lexicon.close();
+ $('#modal').classList.remove('showDemo');modal(t,b);$('#modal h3').id='modalHeading';$('#modal').scrollTop=0;typograph($('#modal'));lexicon.annotate($('#modal'))
+}
+function searchHint(){
+ const input=$('#search');
+ if(!input)return;
+ input.dataset.general ||= input.placeholder;
+ input.placeholder=filter==='Словарь'?'Например, Git, коммит или репозиторий':input.dataset.general;
+ input.setAttribute('aria-label',filter==='Словарь'?'Поиск по словарю':'Поиск по материалам')
 }
 function show(k){
+ lexicon.close();
  if($('#modal').open)$('#modal').close();
  if(k!=='home'&&k!=='materials'){st.last=k;if(!st.seen.includes(k))st.seen.push(k);save()}
  const m=k==='materials';
+ if(m&&location.hash==='#glossary'){filter='Словарь';needle=''}
+ else if(m&&filter==='Словарь'){filter='Все';needle=''}
  const item=(url,icon,t,active)=>a('#'+url,ico(icon)+t,active?'active':'');
  $('header').innerHTML=`<div class="wrap"><a class="brand" href="#home" aria-label="Резиденция обучения. На главную"><img alt="Резиденция обучения" src="${assets.logo}"></a><nav class="nav" aria-label="Разделы">${item(last(),'book','Практика',!m)}${item('materials','folder','Материалы',m)}</nav></div>`;
  $('#content').innerHTML=m?current(k):`<div class="wrap lesson ${k==='home'?'cover':''}" data-page="${k}">${k==='home'?'':track(k)}${current(k)}${foot(k)}</div>`;
  document.title=($('h1')?.innerText||'Первый тренажёр').replaceAll('\n',' ')+' — Резиденция обучения';
- if(k==='component')choose('1');typograph($('#content'));window.scrollTo(0,0);
+ if(m)searchHint();
+ if(k==='component')choose('1');typograph($('#content'));lexicon.annotate($('#content'));window.scrollTo(0,0);
 }
 function move(k){if(part()===k)show(k);else location.hash=k}
 async function toBoard(k,advance,b){
@@ -1693,7 +1987,7 @@ document.addEventListener('click',e=>{
  if(!target)return;
  const [action,id]=target.dataset.action.split(':');
  switch(action){
- case 'close':$('#modal').close();break;
+ case 'close':lexicon.close();$('#modal').close();break;
  case 'help':openInfo(...helpHere(k));break;
  case 'map':openInfo('План практики',mapMarkup());break;
  case 'file':{
@@ -1711,15 +2005,19 @@ document.addEventListener('click',e=>{
  case 'fullprompt':openInfo('Запрос для Codex',`<p class="fullText noTypo">${safe(jobs[id][2])}</p>`+actions(btn('sendcopy:'+id,'Скопировать запрос','btn solid','copy')));break;
  case 'editlink':st.site='';save();show('finish');$('#address').focus();break;
  case 'newstart':st.choice='';st.site='';st.seen=[];save();move('why');break;
- case 'all':case 'filter':filter=action==='all'?'Все':categories[Number(id)];if(action==='all'){$('#search').value='';needle=''}
- $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter?'true':'false'));$('#results').innerHTML=resources();typograph($('#results'));break;
+ case 'all':case 'filter':lexicon.close();filter=action==='all'?'Все':categories[Number(id)];if(action==='all'){$('#search').value='';needle=''}
+ if(filter==='Словарь'||location.hash==='#glossary'){
+  try{history.replaceState(history.state,'',filter==='Словарь'?'#glossary':'#materials')}catch{}
+ }
+ searchHint();
+ $$('.filters button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===filter?'true':'false'));$('#results').innerHTML=resources();typograph($('#results'));lexicon.annotate($('#results'));break;
  }
 });
 document.addEventListener('input',e=>{
 
  if(e.target.id==='address')$('#linkError').textContent='';
  if(e.target.id==='mine'){st.fields[e.target.name]=e.target.value;$('#warn').textContent='';save()}
- if(e.target.id==='search'){needle=e.target.value;$('#results').innerHTML=resources();typograph($('#results'))}
+ if(e.target.id==='search'){lexicon.close();needle=e.target.value;$('#results').innerHTML=resources();typograph($('#results'));lexicon.annotate($('#results'))}
 });
 document.addEventListener('submit',e=>{
 

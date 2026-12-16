@@ -1075,3 +1075,80 @@ header .nav .active:after{bottom:-17px}
  [data-page="finish"] .siteSample .urlRow:first-of-type{padding-top:0}
  [data-page="finish"] .siteSample .urlRow{padding-top:3px}
 }
+/* Словарь */
+.wordTerm,.dictLink{
+ text-decoration-line:underline;text-decoration-style:dotted;text-underline-offset:.18em;
+ text-decoration-thickness:1px;text-decoration-color:#848480;
+ text-decoration-color:color-mix(in srgb,currentColor 53%,transparent);
+ text-decoration-skip-ink:none;cursor:help;touch-action:manipulation;
+ -webkit-tap-highlight-color:transparent;border-radius:3px;
+}
+.ink .wordTerm,.bubble.out .wordTerm{ text-decoration-color:#b3b3af }
+h1 .wordTerm{ text-decoration-thickness:1px;text-underline-offset:.09em }
+.wordTerm:focus-visible,.dictLink:focus-visible{outline:2px solid #536a83;outline-offset:3px}
+[data-word][data-open]{text-decoration-color:currentColor;background-color:#77777318}
+.ink [data-word][data-open]{background-color:#ffffff20}
+#word-tip,#word-sheet{
+ font:400 17px/1.36 var(--body);text-align:left;text-wrap:pretty;letter-spacing:normal;
+ white-space:normal;overflow-wrap:anywhere;box-sizing:border-box;
+ color:#161615;background:#fff;margin:0;
+}
+#word-tip{
+ position:fixed;inset:auto;z-index:500;width:min(342px,100vw - 24px);
+ max-height:calc(100dvh - 22px);overflow-y:auto;overscroll-behavior:contain;
+ border-radius:15px;border:1px solid #dcdcd7;padding:18px 20px;
+ box-shadow:0 12px 36px #16161417,0 2px 6px #1616140c;
+ animation:tip-in .13s ease-out;
+}
+#word-tip .wordTitle,#word-sheet .wordTitle{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;
+ margin:0 0 8px;line-height:1.15
+}
+#word-tip strong,#word-sheet strong{font:600 19px/1.16 var(--heading);letter-spacing:-.035em;color:#151514}
+#word-tip p,#word-sheet p{font-size:inherit;line-height:inherit;margin:0;color:#242422}
+#word-tip .wordExample,#word-sheet .wordExample{
+ margin:12px 0 0;padding-top:12px;border-top:1px solid #e3e3df;color:#565652
+}
+#word-tip .wordExample{font-size:16px}
+#word-sheet{
+ position:fixed;inset:auto 0 0;max-width:min(100%,560px);margin-inline:auto;
+ width:100%;height:auto;min-height:min(32dvh,310px);max-height:min(72dvh,480px);
+ overflow:auto;overscroll-behavior:contain;
+ border-radius:23px 23px 0 0;padding:16px 22px calc(22px + env(safe-area-inset-bottom,0px));
+ box-shadow:0 -8px 36px #14141212;border:0;
+}
+#word-sheet[open]{animation:sheet-in .24s cubic-bezier(.15,.76,.35,1)}
+#word-sheet::backdrop{background:#1212104d;backdrop-filter:blur(2px);animation:shade-in .19s ease-out}
+#word-sheet strong{font-size:22px}
+#word-sheet .wordTitle{margin-right:-6px}
+.dismissWord{display:grid;place-items:center;flex:0 0 44px;height:44px;background:#f2f2ef;border-radius:50%;color:#171717}
+.dismissWord svg{width:21px;height:21px}
+.dictionaryList .wordList{display:flex;flex-wrap:wrap;column-gap:23px;row-gap:2px;align-items:center}
+.dictionaryList .dictLink{padding:9px 0;text-align:left;min-height:44px;font-size:18px}
+.dictLink:after{display:none}
+@keyframes tip-in{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}
+@keyframes sheet-in{from{transform:translateY(100%)}to{transform:translateY(0)}}
+@keyframes shade-in{from{opacity:0}to{opacity:1}}
+@media(max-height:500px){
+ #word-sheet{font-size:16px;max-height:86dvh;min-height:0;padding:8px 20px 14px}
+ #word-sheet .wordTitle{margin-bottom:3px}
+ #word-sheet .wordExample{margin-top:7px;padding-top:7px}
+}
+@media(max-width:365px){
+ #word-sheet{font-size:16px;padding:12px 17px calc(17px + env(safe-area-inset-bottom,0px))}
+ #word-sheet strong{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){#word-tip,#word-sheet[open],#word-sheet::backdrop{animation:none}}
+#content .wordTerm,#modal .wordTerm{
+ display:inline;margin:0;padding:0;color:inherit;font:inherit;letter-spacing:inherit;
+ text-transform:inherit;line-height:inherit;vertical-align:baseline;white-space:inherit
+}
+
+.library:has(.filters [data-action="filter:2"][aria-pressed=true]) .darkstrip{display:none}
+html:has(#word-sheet[open]){overflow:hidden}
+@media(max-width:365px) and (max-height:650px){
+ [data-page="why"] .stage .railRow div>span{display:none}
+ [data-page="why"] .stage .railRow{grid-template-columns:24px 1fr}
+ [data-page="why"] .stage .railRow .metalTag{width:24px;height:24px}
+ [data-page="why"] .stage .railRow .metalTag svg{width:15px;height:15px}
+}
