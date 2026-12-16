@@ -3,114 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>До конца занятия 10 минут</title>
+<title>Почему снова «Купить»?</title>
 <style>
-
 *{box-sizing:border-box}
-body,h1,p,fieldset{margin:0}
-body{background:#fff;color:#161615;display:flex;min-height:100vh;min-height:100svh}
-main{margin:auto;min-width:0}
-h1,p{text-wrap:pretty}
-label{display:flex;align-items:center;gap:12px;cursor:pointer}
-input{accent-color:#141413;margin:0;flex:none}
-.duration{white-space:nowrap;margin-left:auto}
-.controls{display:flex;gap:8px;align-items:center;margin-top:13px;flex-wrap:wrap}
-button{font:inherit;background:#fff;color:#202020;cursor:pointer;min-height:40px}
-#check{background:#131312;color:#fff}
-#feedback{overflow-wrap:anywhere;line-height:1.32}
-#feedback:empty{display:none}
-#feedback b{margin-right:.25em}
-:focus-visible{outline:3px solid #296bd6;outline-offset:3px}
-@media(hover:hover){#check:hover{background:#393938}}
-@media(max-width:450px){body{font-size:17px}main{padding:18px 16px}label{min-height:46px;gap:8px}button{padding-inline:13px}}
-@media(max-width:340px){body{font-size:16px}main{padding:14px 12px}button{padding-inline:10px}label{line-height:1.18}}
+body,h1,h2,p{margin:0}
+body{background:#fff;color:#161615;min-height:100vh;min-height:100svh}
+main{width:min(100%,760px);margin:0 auto}
+main,button{overflow-wrap:anywhere}
+.top,#nav{display:flex;align-items:center;gap:12px}
+.top{justify-content:space-between}
+#counter{white-space:nowrap;font-size:.92em}
+button{color:inherit;background:white;font:inherit;cursor:pointer;min-height:44px}
+button:focus-visible{outline:3px solid #185bc6;outline-offset:3px}
+#options,#chat{display:grid}
+#options{gap:9px}
+#options button{width:100%;text-align:left}
+[hidden],#feedback:empty,#nav:has(#reset[hidden]){display:none!important}
+#nav{flex-wrap:wrap}
+#feedback,#chat{line-height:1.32}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.1;letter-spacing:-.04em}
+h2{font-size:1.06em;margin-bottom:10px}
+@media(min-height:850px) and (min-width:800px){main{padding-top:calc(30px + (100svh - 810px)/4)}}
 
 body{font:17px/1.35 Arial,sans-serif}
-main{width:min(100%,660px);padding:30px}
-h1{font-size:30px;letter-spacing:-.03em}
-p{margin-top:12px}
-.tasks{margin:18px 0 16px}
-label{min-height:42px}
-input{width:19px;height:19px}
-#total{font-weight:bold;font-size:19px}
-button{border:1px solid #444;border-radius:4px;padding:8px 16px}
-#feedback{margin-top:15px}
-@media(max-height:570px),(max-width:560px){
- body{font-size:16px}
- main{padding:16px 21px}
- h1{font-size:25px}p{margin-top:7px}
- .tasks{margin:12px 0 10px}
- #total{font-size:17px}
- label{min-height:37px}
+main{width:min(100%,720px);padding:30px}
+#chat{gap:8px;margin:20px 0}
+#chat b:after{content:" — ";font-weight:400}
+header p,#nav{margin-top:13px}
+#counter{font-weight:normal}
+button{padding:10px 14px;border:1px solid #777;border-radius:4px}
+#feedback:not(:empty){border-top:1px solid #777;padding-top:12px}
+#retry,#reset:only-child{color:#fff;background:#111;border-color:#111}
+main[data-state="complete"] #reset{color:#fff;background:#111;border-color:#111}
+@media(hover:hover){#options button:hover{border-color:#111;background:#f4f4f4}}
+@media(max-height:600px),(max-width:560px){
+ main{padding:16px}
+ body{font-size:16px;line-height:1.25}
+ #chat{gap:7px;line-height:1.26;margin:14px 0}
+ header p{margin-top:8px}
+ button{padding:8px 10px}
+ #nav{margin-top:10px;gap:8px}
 }
-main{margin:0 auto}@media(min-height:850px) and (min-width:800px){main{margin-top:calc((100svh - 810px)/2)}}
+@media(max-width:500px){
+ .top{display:block}
+ #counter{display:block;margin-top:8px}
+}
+@media(max-width:355px){
+ main{padding:12px}
+ button{padding-inline:7px}
+ #nav button{font-size:15px}
+}
+
 </style>
 </head>
 <body>
-<main>
+<main data-step="1">
   <header>
-    <div>
-      <h1>До конца занятия 10 минут</h1>
-      <p>Вы ведёте последнее занятие года. Каждый должен записать, что попробует в январе, и получить отклик в паре.</p>
+    <div class="top">
+      <h1>Почему снова «Купить»?</h1>
+      <b id="counter">Шаг 1 из 2</b>
     </div>
+    <p>Вы в поддержке онлайн-школы «Кадр». Курс доступен в аккаунте с той почтой, куда пришло письмо о доступе. Помогите ученице открыть первый урок.</p>
   </header>
-  <div class="tasks" role="group" aria-label="Занятия на выбор">
-    <label class="task"><input type="checkbox" value="3" autocomplete="off"><span>Показать пример</span><span class="duration">3 мин</span></label>
-    <label class="task"><input type="checkbox" value="4" autocomplete="off"><span>Записать свой шаг</span><span class="duration">4 мин</span></label>
-    <label class="task"><input type="checkbox" value="4" autocomplete="off"><span>Обсудить в парах</span><span class="duration">4 мин</span></label>
-    <label class="task"><input type="checkbox" value="3" autocomplete="off"><span>Поделиться со всей группой</span><span class="duration">3 мин</span></label>
+  <section id="chat" aria-label="Переписка с Леной" aria-live="polite" aria-relevant="additions">
+    <p class="incoming first"><b>Лена</b><span>Я оплатила курс, а в кабинете опять «Купить». Мне платить второй раз?</span></p>
+  </section>
+  <section id="actions" aria-labelledby="question">
+    <h2 id="question">Что вы ответите?</h2>
+    <div id="options"></div>
+  </section>
+  <section id="feedback" aria-live="polite" aria-atomic="true"></section>
+  <div id="nav">
+    <button id="retry" type="button" hidden>Ответить иначе</button>
+    <button id="reset" type="button">Начать заново</button>
   </div>
-  <div aria-live="polite" id="total">Выбрано 0 из 10 мин</div>
-  <div class="controls">
-    <button id="check" type="button">Проверить план</button>
-    <button id="reset" type="button">Сбросить</button>
-  </div>
-  <div id="feedback" aria-live="polite" aria-atomic="true"></div>
+  <template id="lesson"></template>
+  <noscript>Включите JavaScript в браузере, чтобы пройти тренажёр.</noscript>
 </main>
 <script>
-
-const boxes = [...document.querySelectorAll('input[type=checkbox]')];
-const feedback = document.querySelector('#feedback');
-const total = document.querySelector('#total');
-function minutes(){
-  return boxes.reduce((sum,box) => sum + (box.checked ? Number(box.value) : 0), 0);
+const scenarios = {
+  refresh: {
+    reply: 'Обновите страницу и зайдите в раздел «Мои курсы».',
+    response: 'Спасибо, попробую.',
+    summary: 'Лена пока не подтвердила, что урок открылся.',
+    explanation: 'Обновление страницы не сменит аккаунт. Как выяснить, в какой аккаунт она вошла?'
+  },
+  ask: {
+    reply: 'Снова платить не нужно. Почта в профиле та же, куда пришло письмо о доступе?',
+    response: 'Нет, письмо на личной почте, а вошла я с рабочей.'
+  },
+  login: {
+    reply: 'Войдите с личной почтой и откройте «Мои курсы». Получилось зайти в первый урок?',
+    response: 'Да, первый урок открылся!',
+    summary: 'Лена открыла урок.',
+    explanation: 'Вы помогли войти с нужной почтой и убедились, что курс доступен.'
+  },
+  escalate: {
+    reply: 'Назовите номер заказа. Я передам вопрос в отдел оплаты.',
+    response: 'А долго ждать? Занятие уже начинается.',
+    summary: 'Теперь Лена ждёт ответа другого отдела.',
+    explanation: 'Письмо о доступе уже у неё. Какой совет поможет ей попасть на занятие прямо сейчас?'
+  }
+};
+function typeset(s) {
+  return s.replace(/(^|\s)([ВвСсКкОоАаИиУу]|[Нн]а|[Пп]о|[Нн]е|[Вв]ы|[Мм]не|[Чч]то) +/g, '$1$2\u00a0');
 }
-function showPlan(){
+const $ = selector => document.querySelector(selector);
+const chat = $('#chat'), options = $('#options'), feedback = $('#feedback');
+const main = $('main'), counter = $('#counter'), reset = $('#reset'), retry = $('#retry');
+const order = [['refresh','ask'],['login','escalate']];
+let step = 1;
+function message(outgoing, text, withLesson) {
+  const block = document.createElement('p');
+  block.className = outgoing ? 'outgoing' : 'incoming';
+  const who = document.createElement('b'), content = document.createElement('span');
+  who.textContent = outgoing ? 'Вы' : 'Лена';
+  content.textContent = typeset(text);
+  block.append(who, content);
+  if (withLesson) block.append($('#lesson').content.cloneNode(true));
+  chat.append(block);
+}
+function present(focus) {
+  main.dataset.step = String(step);
+  main.dataset.state = 'choose';
+  counter.textContent = 'Шаг ' + step + ' из 2';
+  const progress = $('.progress');
+  if (progress) {
+    progress.setAttribute('aria-valuenow', String(step));
+    $('.progress-bar').style.width = (50 * step) + '%';
+  }
   feedback.replaceChildren();
   delete feedback.dataset.ok;
-  const n = minutes();
-  total.textContent = `Выбрано ${n} из 10 мин`;
-}
-function explain(title, description, ok = false){
-  const heading = document.createElement('b');
-  heading.textContent = title;
-  feedback.replaceChildren(heading, ' ' + description);
-  feedback.dataset.ok = String(ok);
-}
-document.getElementById('check').addEventListener('click', () => {
-  const n = minutes();
-  const wrote = boxes[1].checked, discussed = boxes[2].checked;
-  if (!n) {
-    explain('План пока пуст.', 'Выберите, чем займутся участники за последние 10 минут.');
-  } else if (n > 10) {
-    explain(n === 11 ? 'Не хватает 1 минуты.' : 'Не хватает 4 минут.', 'Что можно убрать, чтобы каждый успел записать шаг и обсудить его в паре?');
-  } else if (!wrote && !discussed) {
-    explain('Время осталось, а практики нет.', 'Когда каждый успеет записать свой шаг и получить отклик в паре?');
-  } else if (!wrote) {
-    explain('Обсуждение есть, но шаг ещё не записан.', 'Что нужно добавить до разговора в паре?');
-  } else if (!discussed) {
-    explain('Каждый запишет свой шаг.', 'Как сделать так, чтобы каждый получил отклик от партнёра?');
-  } else {
-    explain('План подходит.', 'За 8 минут каждый запишет первый шаг и получит отклик в паре. Ещё 2 минуты останутся в запасе.', true);
+  retry.hidden = true;
+  reset.hidden = step === 1;
+  $('#actions').hidden = false;
+  options.replaceChildren();
+  for (const id of order[step - 1]) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.dataset.choice = id;
+    button.textContent = typeset(scenarios[id].reply);
+    button.onclick = () => answer(id);
+    options.append(button);
   }
-});
-boxes.forEach(box => box.addEventListener('change', showPlan));
-document.getElementById('reset').addEventListener('click', () => {
-  boxes.forEach(box => { box.checked = false; });
-  showPlan();
-  boxes[0].focus({preventScroll:true});
-});
-showPlan();
+  if (focus) options.firstChild.focus({preventScroll:true});
+}
+function answer(id) {
+  if (!order[step - 1].includes(id) || main.dataset.state !== 'choose') return;
+  const text = scenarios[id], ok = id === 'login';
+  message(true, text.reply, false);
+  message(false, text.response, ok);
+  if (id === 'ask') {
+    step = 2;
+    present(true);
+    return;
+  }
+  main.dataset.state = ok ? 'complete' : 'retry';
+  $('#actions').hidden = true;
+  options.replaceChildren();
+  const summary = document.createElement('strong');
+  summary.textContent = typeset(text.summary);
+  feedback.replaceChildren(summary, ' ' + typeset(text.explanation));
+  feedback.dataset.ok = String(ok);
+  retry.hidden = ok;
+  reset.hidden = false;
+  (ok ? reset : retry).focus({preventScroll:true});
+}
+retry.onclick = () => {
+  if (main.dataset.state !== 'retry') return;
+  chat.lastElementChild.remove();
+  chat.lastElementChild.remove();
+  present(true);
+};
+reset.onclick = () => {
+  step = 1;
+  chat.replaceChildren($('.first'));
+  present(true);
+};
+for (const el of document.querySelectorAll('header p,.first span')) el.textContent = typeset(el.textContent);
+present(false);
 
 </script>
 </body>
